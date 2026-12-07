@@ -127,6 +127,10 @@
       .card, label.choice { break-inside: avoid; }
       figure { print-color-adjust: exact; }
     }
+    #extras > summary { cursor:pointer; padding:.8rem; font-size:1.2rem; font-weight:700 }
+    #extras .card { margin:.8rem 0 }
+    #extras button { min-height:44px }
+    @media print { #extras { display:none } }
   </style>
 </head>
 <body>
@@ -296,6 +300,58 @@
       <p class="status" id="estado" role="status" aria-live="polite"></p>
     </section>
   </form>
+  <details class="practice" id="extras">
+    <summary>🎒 Cinco desafíos para mostrar en clase</summary>
+    <p>Resolvelos y mostrale al docente cómo pensaste. Podés explicarlo hablando. No se entregan en CREA.</p>
+    <div class="card">
+      <h3>📸 1. La foto del equipo</h3>
+      <p>Ganaron una partida. Querés compartir la captura en el grupo. En una esquina aparece el número de celular de una compañera.</p>
+      <p><strong>¿Cómo mostrarías la victoria y cuidarías su privacidad?</strong> Señalá qué parte de la imagen cambiarías.</p>
+      <details><summary>Ver una idea después de responder</summary><p>Podés recortar la captura para que se vea el puntaje. Antes de compartirla, comprobá que el número quedó afuera.</p></details>
+    </div>
+    <div class="card">
+      <h3>🎙️ 2. Un audio en el chat</h3>
+      <p>Alguien reenvía un audio: «Hoy se suspende el torneo». Nadie sabe quién lo grabó. Una amiga está por salir hacia el club.</p>
+      <p><strong>¿Qué harías para ayudarla a decidir si va?</strong> Contale al docente a quién consultarías y por qué.</p>
+      <details><summary>Ver una idea después de responder</summary><p>Podés llamar al club usando su número habitual. Quien organiza el torneo puede confirmar si se juega.</p></details>
+    </div>
+    <div class="card">
+      <h3>🚀 3. Repará la ruta</h3>
+      <p>La nave avanza una casilla por flecha. Tiene que pasar por la batería y terminar en la bandera.</p>
+      <div aria-label="Fila superior: nave, pared. Fila inferior: batería, bandera." role="img" style="font-size:1.7rem;line-height:1.35">🚀 🧱<br>🔋 🏁</div>
+      <p>La ruta <strong>→ ↓</strong> choca. Elegí una reparación y recorré las casillas con el dedo.</p>
+      <div class="toolbar">
+        <button class="small-action" type="button" data-pista="Llegaste a la batería, pero la segunda flecha te saca del mapa.">↓ ↓</button>
+        <button class="small-action" type="button" data-pista="¡Llegaste! Primero bajaste a la batería y después fuiste a la bandera.">↓ →</button>
+        <button class="small-action" type="button" data-pista="La primera flecha todavía apunta a la pared. Mirá la casilla de abajo.">→ →</button>
+      </div>
+      <p role="status"></p>
+    </div>
+    <div class="card">
+      <h3>🔁 4. Programá la baliza</h3>
+      <p>Así debe brillar: <strong>🔵 🔵 🟡 · 🔵 🔵 🟡 · 🔵 🔵 🟡</strong></p>
+      <p>¿Qué orden produce la señal? Elegí una y señalá dónde empieza cada vuelta.</p>
+      <div class="toolbar">
+        <button class="small-action" type="button" data-pista="Brillaría dos veces en amarillo por vuelta. Compará los primeros tres colores.">3 veces (🔵 🟡 🟡)</button>
+        <button class="small-action" type="button" data-pista="El orden de colores coincide. Con dos vueltas faltan las últimas tres luces.">2 veces (🔵 🔵 🟡)</button>
+        <button class="small-action" type="button" data-pista="¡Coincide! Ahora mostrá qué cambiarías para que la baliza dé cuatro vueltas.">3 veces (🔵 🔵 🟡)</button>
+      </div>
+      <p role="status"></p>
+    </div>
+    <div class="card">
+      <h3>🐱 5. El gato vuelve a casa</h3>
+      <p><strong>🐱 → 🔋 → 🏠</strong></p>
+      <p>Trabajá en una copia de tu proyecto de Scratch. Agregá un objeto «Casa». Cuando el gato encuentre la batería, hacé que siga hasta la casa y diga «¡Llegué!».</p>
+      <p><strong>Mostrá tu prueba:</strong> mové la casa a otro lugar y tocá la bandera. ¿El gato vuelve a encontrarla?</p>
+      <details><summary>Necesito una pista</summary><p>Después del aviso de la batería, probá «apuntar hacia Casa». ¿Hasta cuándo tendría que repetir los pasos?</p></details>
+    </div>
+    <script>
+      document.getElementById('extras').addEventListener('click', event => {
+        const choice = event.target.closest('button[data-pista]');
+        if (choice) choice.closest('.card').querySelector('[role="status"]').textContent = choice.dataset.pista;
+      });
+    </script>
+  </details>
   <noscript>Para descargar las respuestas, abrí el archivo en un navegador con JavaScript activado.</noscript>
 </main>
 <script type="application/json" id="respuestas-embebidas">null</script>
@@ -494,6 +550,7 @@
 
   document.getElementById('descargar').addEventListener('click', () => {
     const root = document.documentElement.cloneNode(true);
+    root.querySelector('#extras')?.remove();
     root.querySelector('#respuestas-embebidas').textContent =
       JSON.stringify(getAnswers()).replace(/</g, '\\u003c');
     root.querySelector('#estado').textContent = '';

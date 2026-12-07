@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>APE 7.º · Misión Isla Pixel</title>
+  <style>
+    :root { color-scheme: light; --ink: #182b36; --muted: #455c64; --teal: #125750;
+      --line: #b9ceca; --soft: #e9f5ef; --paper: #fff; --warm: #fff1df; }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 1rem; }
+    body { margin: 0; color: var(--ink); background: #f0f5f4; font: 1.06rem/1.55 system-ui, sans-serif; }
+    main { max-width: 64rem; margin: auto; padding: 0 1rem 3rem; }
+    header { margin: 0 -1rem 1.25rem; padding: 2rem max(1rem, 4%); background: #103e3c; color: white; }
+    header p { margin: .4rem 0 0; }
+    h1, h2, h3, legend { line-height: 1.2; overflow-wrap: anywhere; }
+    h1 { margin: .35rem 0; font-size: clamp(1.9rem, 6vw, 3.1rem); }
+    h2 { margin: 0 0 .6rem; font-size: clamp(1.43rem, 4vw, 2rem); }
+    h3 { margin: 0; font-size: 1.05rem; }
+    .course { font-size: .9rem; font-weight: 700; }
+    nav { display: flex; flex-wrap: wrap; gap: .55rem; margin: 1.1rem 0; }
+    nav a { display: inline-block; padding: .58rem .8rem; border: 1px solid var(--line);
+      border-radius: .6rem; background: white; color: var(--teal); font-weight: 700; }
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 3px solid #8c4c00; outline-offset: 3px;
+    }
+    section, .identity { margin: 1.2rem 0; padding: clamp(.9rem, 3vw, 1.65rem); background: var(--paper);
+      border: 1px solid var(--line); border-radius: 1rem; }
+    .identity { display: grid; gap: .35rem; max-width: 33rem; }
+    figure { margin: 1rem 0; }
+    figcaption, .hint, .status { font-size: .93rem; color: var(--muted); }
+    figcaption { margin: 0 0 .55rem; }
+    .compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+    .card { padding: .9rem; border: 1px solid var(--line); border-radius: .85rem; min-width: 0; }
+    .card p { margin: .55rem 0; }
+    .tag { display: inline-grid; place-items: center; width: 1.65rem; height: 1.65rem; margin-right: .35rem;
+      border-radius: 50%; color: white; background: var(--teal); font-size: .85rem; }
+    .bubble { display: grid; gap: .4rem; padding: .55rem; border-radius: .65rem; background: var(--warm); }
+    .bubble.official { background: var(--soft); }
+    fieldset { border: 0; margin: 1rem 0; padding: 0; min-width: 0; }
+    legend, .prompt { font-weight: 750; margin-bottom: .5rem; }
+    label.choice { display: flex; align-items: flex-start; gap: .6rem; padding: .55rem .6rem; margin: .3rem 0;
+      border: 1px solid var(--line); border-radius: .5rem; background: white; cursor: pointer; }
+    label.choice:has(:checked) { background: #e0f1e9; border-color: var(--teal); }
+    input[type="checkbox"], input[type="radio"] { flex: 0 0 auto; width: 1.12rem; height: 1.12rem;
+      accent-color: var(--teal); margin: .25rem 0 0; }
+    label[for] { display: block; }
+    input[type="text"], textarea { width: 100%; padding: .7rem .75rem; font: inherit; color: var(--ink);
+      border: 1px solid #77938f; border-radius: .5rem; background: #fff; }
+    textarea { min-height: 5.3rem; resize: vertical; }
+    .scene { position: relative; min-height: 9rem; padding: .75rem; margin-top: .7rem; overflow: hidden;
+      border-radius: .55rem; color: white; background: #1a384a; }
+    .scene p { margin: 0; font-size: .9rem; }
+    .ship { position: absolute; left: 32%; bottom: 1.15rem; width: 2.5rem; height: 2.7rem; background: #95d9f3;
+      clip-path: polygon(50% 0, 100% 100%, 50% 73%, 0 100%); }
+    .scene.with-profile .ship { left: 15%; }
+    .small-rock { position: absolute; left: 49%; top: 48%; width: 1.3rem; height: 1.3rem;
+      background: #e0a075; border-radius: 40% 50% 42% 50%; }
+    .scene.with-profile .small-rock { left: 32%; }
+    .profile { position: absolute; top: 0; right: 0; bottom: 0; width: 53%; min-width: 6rem;
+      color: #542a13; background: #ffe3c5; padding: .55rem; font-size: .82rem; }
+    .profile span { display: block; }
+    .rock-visual { height: 6.5rem; margin-top: .7rem; border-radius: .6rem; background: var(--warm);
+      display: grid; place-items: center; }
+    .rock-visual.gray { background: var(--soft); }
+    .rock { display: block; width: 3.8rem; height: 3.65rem; background: #a75234;
+      clip-path: polygon(22% 7%, 63% 0, 97% 30%, 88% 75%, 54% 100%, 17% 84%, 0 44%);
+      background-image: radial-gradient(circle at 33% 34%, #ffe3c5 0 .22rem, transparent .25rem),
+                        radial-gradient(circle at 68% 60%, #ffe3c5 0 .19rem, transparent .22rem); }
+    .gray .rock { background-color: #64747d; }
+    .action { background: var(--teal); color: white; border: 0; border-radius: .65rem; padding: .75rem 1rem;
+      font: inherit; font-weight: 750; cursor: pointer; }
+    .status { margin-bottom: 0; min-height: 1.5em; }
+    .print-value { display: none; }
+    .route { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+    .route li { background: #fff; color: var(--teal); padding: .3rem .58rem; border-radius: .45rem; font-weight: 700; }
+    .practice { margin: 1rem 0; padding: .75rem; background: var(--soft); border-radius: .65rem; }
+    .practice p { margin: .55rem 0; }
+    .before-after { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: .65rem; }
+    .life { display: inline-block; border: 2px solid #c3e8f7; background: #1a384a; color: #fff; border-radius: .45rem; padding: .4rem .65rem; }
+    .practice[hidden], .practice [hidden] { display: none !important; }
+
+    .block-head { border-top: .3rem solid var(--teal); padding-top: .75rem; }
+    .block-head .course { color: var(--teal); margin: 0 0 .25rem; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin: .7rem 0; }
+    .small-action { background: white; color: var(--teal); border: 1px solid #77938f; font: inherit; font-weight: 700; cursor: pointer; border-radius: .45rem; padding: .45rem .65rem; }
+    .small-action[aria-pressed="true"] { background: var(--teal); color: white; }
+    .board { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: min(100%, 19rem); gap: .22rem; }
+    .tile { display: grid; place-items: center; min-height: 2.55rem; color: #324d4a; background: #ebf4f1; border-radius: .4rem; border: 1px solid #afc3bc; font-size: 1.2rem; }
+    .tile-35 { background: #fce0cb; }
+    .passed { box-shadow: inset 0 0 0 3px #2f7c6b; }
+    .sequence span { font-weight: 750; color: var(--teal); }
+    .scratch-steps li { margin: .65rem 0; }
+    .quick-steps { display: flex; flex-wrap: wrap; list-style: none; gap: .35rem; padding: 0; margin: .65rem 0; }
+    .quick-steps li { padding: .28rem .58rem; background: white; border: 1px solid var(--line); border-radius: .4rem; }
+    .blocks { display: grid; gap: .22rem; width: min(100%, 33rem); padding: .6rem; border-radius: .5rem; background: #f1f4fa; }
+    .demo-stage { position: relative; width: min(100%, 34rem); height: 10rem; overflow: hidden;
+      border: 1px solid #587d90; border-radius: .65rem; background: #16384a; color: white; }
+    .demo-track { position: absolute; left: 5%; right: 7%; border-top: 1px dashed #a6d4e5; }
+    .demo-track.high { top: 42%; }
+    .demo-track.low { top: 75%; }
+    .demo-sprite { position: absolute; transform: translate(-50%, -50%); line-height: 1;
+      font-size: clamp(1.45rem, 6vw, 2.15rem); }
+    #demo-gato { left: 12%; top: 75%; }
+    #demo-bateria { left: 79%; }
+    #demo-escena[data-altura="0"] #demo-bateria { top: 75%; }
+    #demo-escena[data-altura="100"] #demo-bateria { top: 42%; }
+    #demo-dialogo { position: absolute; left: 64%; top: 7%; transform: translateX(-50%); max-width: 66%;
+      padding: .28rem .55rem; border-radius: .4rem; background: white; color: #16384a; font-size: .83rem; font-weight: 750; }
+    #demo-estado { margin-bottom: 0; min-height: 1.5em; }
+    .scratch-block { justify-self: start; max-width: 100%; padding: .35rem .6rem; border-radius: .42rem; font-weight: 700; }
+    .scratch-block.event { background: #ffe199; color: #322000; }
+    .scratch-block.motion { background: #cee0ff; color: #17335d; }
+    .scratch-block.control { background: #ffd2a7; color: #542800; }
+    .scratch-block.control .motion { margin: .32rem 0 .1rem .7rem; }
+    .scratch-block.looks { background: #edd7ff; color: #422060; }
+    .sensor { background: #caeff3; color: #143d46; border-radius: .4rem; padding: .12rem .32rem; display: inline-block; }
+    @media (max-width: 39rem) { .compare { grid-template-columns: 1fr; } }
+    @media print {
+      body { color: black; background: white; font-size: 10pt; }
+      main { max-width: none; padding: 0; }
+      header { margin: 0 0 .5rem; padding: .8rem; background: white; color: black; }
+      nav, button, .status, .delivery { display: none; }
+      .compare { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      input[type="text"], textarea { display: none; }
+      .print-value { display: block; margin: .3rem 0 .65rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+      .card, label.choice { break-inside: avoid; }
+      figure { print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+
+    <p class="course">APE · 7.º · PRIMERA CLASE</p>
+    <h1>Misión Isla Pixel</h1>
+    <p>Ciudadanía digital, algoritmos y código · 3 bloques de 45 minutos</p>
+    <ol class="route" aria-label="Cómo trabajar"><li>👀 Mirá</li><li>▶ Probá</li><li>💬 Explicá</li><li>💾 Guardá</li></ol>
+  </header>
+  <form id="actividad">
+    <div class="identity">
+      <label class="prompt" for="nombre">Nombre y apellido</label>
+      <input id="nombre" name="nombre" type="text" maxlength="100" autocomplete="name">
+    </div>
+    <nav aria-label="Ir a una actividad">
+      <a href="#premio">1. Ciudadanía digital</a>
+      <a href="#algoritmos">2. Algoritmos</a>
+      <a href="#scratch">3. Código · Scratch</a>
+      <a href="#entrega">Descargar respuestas</a>
+    </nav>
+
+    <section id="premio" aria-labelledby="premio-titulo">
+      <div class="block-head"><p class="course">BLOQUE 1 · 45 MIN</p><h2 id="premio-titulo">Investigá el premio</h2></div>
+      <figure>
+        <figcaption>💬 Mensaje de práctica</figcaption>
+        <div class="compare">
+          <div class="card">
+            <h3><span class="tag">A</span>Mensaje privado</h3>
+            <p>De @Soporte_Premios</p>
+            <fieldset class="bubble">
+              <legend class="hint">1. Marcá lo sospechoso.</legend>
+              <label class="choice"><input type="checkbox" name="premio-monedas">¡Te ganaste 500 monedas!</label>
+              <label class="choice"><input type="checkbox" name="premio-clave">Mandame tu clave en este chat.</label>
+              <label class="choice"><input type="checkbox" name="premio-prisa">Tenés 5 minutos.</label>
+            </fieldset>
+            <p class="hint">Firma · Equipo de Isla Pixel</p>
+          </div>
+          <div class="card" id="fuente-premio" hidden>
+            <h3><span class="tag">B</span>Dentro del juego</h3>
+            <div class="bubble official">
+              <p>Los premios aparecen en el inventario. El equipo nunca te pide tu clave.</p>
+            </div>
+            <p>🎒 Inventario: no hay 500 monedas.</p>
+          </div>
+        </div>
+      </figure>
+      <fieldset>
+        <legend>2. Elegí. Después probá otra opción.</legend>
+        <label class="choice"><input type="radio" name="premio-decision" value="inventario">🎒 Miro el inventario del juego.</label>
+        <label class="choice"><input type="radio" name="premio-decision" value="chat">💬 Pregunto en el mismo chat.</label>
+        <label class="choice"><input type="radio" name="premio-decision" value="logo">🔍 Comparo los logos.</label>
+      </fieldset>
+      <div class="practice"><button class="action" type="button" id="probar-premio">Probar mi decisión</button><p id="resultado-premio" role="status"></p></div>
+      <label class="prompt" for="premio-texto">3. El chat promete 500 monedas. ¿Qué encontraste al mirar el inventario?</label>
+      <textarea name="premio-texto" id="premio-texto" maxlength="2000" placeholder="En el inventario vi…"></textarea>
+      <div class="practice">
+        <strong>💬 Otro caso.</strong> Un amigo te reenvía un mensaje con el logo del juego.
+        <p class="bubble">«Ganaste 500 monedas. Tocá el enlace para cobrarlas».</p>
+      </div>
+      <label class="prompt" for="premio-transferencia">4. ¿Tocarías el enlace o abrirías el juego por tu cuenta? ¿Qué mirarías para comprobarlo?</label>
+      <textarea name="premio-transferencia" id="premio-transferencia" maxlength="900" placeholder="Yo… y miraría…"></textarea>
+    </section>
+
+
+    <section id="algoritmos" aria-labelledby="algoritmos-titulo">
+      <div class="block-head"><p class="course">BLOQUE 2 · 45 MIN</p><h2 id="algoritmos-titulo">Guiá la nave sin chocar</h2></div>
+      <p><strong>🚀 Nave → 🔋 Batería → 🏁 Faro.</strong> Hasta 6 flechas.</p>
+      <details class="practice"><summary>¿Cómo empiezo?</summary><ol class="quick-steps"><li>1. Tocá →</li><li>2. Tocá Probar ruta</li><li>3. Tocá Vaciar</li></ol></details>
+      <div class="toolbar" aria-label="Mapa activo">
+        <button type="button" class="small-action" data-map="0" aria-pressed="true">Mapa 1</button>
+        <button type="button" class="small-action" data-map="1" aria-pressed="false">Mapa 2</button>
+      </div>
+      <div id="mapa" class="board" role="img" aria-label="Mapa de la nave"></div>
+      <p class="hint">Elegí las flechas. Si chocás 🧱, cambiá una.</p>
+      <div class="toolbar" aria-label="Agregar una orden">
+        <button type="button" class="small-action" data-dir="U" aria-label="Arriba">↑</button>
+        <button type="button" class="small-action" data-dir="D" aria-label="Abajo">↓</button>
+        <button type="button" class="small-action" data-dir="L" aria-label="Izquierda">←</button>
+        <button type="button" class="small-action" data-dir="R" aria-label="Derecha">→</button>
+        <button type="button" class="small-action" id="borrar-orden">Quitar última</button>
+        <button type="button" class="small-action" id="vaciar-ruta">Vaciar</button>
+      </div>
+      <p class="sequence"><strong>Mis órdenes</strong> <span id="ordenes">Sin cargar</span></p>
+      <div class="toolbar"><button type="button" class="action" id="probar-ruta">Probar ruta</button><span id="resultado-ruta" role="status"></span></div>
+      <input type="hidden" id="ruta-uno" name="ruta-uno" maxlength="6">
+      <input type="hidden" id="ruta-dos" name="ruta-dos" maxlength="6">
+      <input type="hidden" id="prueba-ruta-uno" name="prueba-ruta-uno" maxlength="6">
+      <input type="hidden" id="prueba-ruta-dos" name="prueba-ruta-dos" maxlength="6">
+      <p id="resumen-rutas" class="hint"></p>
+      <div class="practice"><strong>Mapa 2.</strong> Probá la misma ruta. Cambiá las flechas que hagan falta.</div>
+      <label class="prompt" for="ruta-explicacion">¿Qué flecha cambiaste? ¿Por qué?</label>
+      <textarea id="ruta-explicacion" name="ruta-explicacion" maxlength="900" placeholder="Cambié… porque…"></textarea>
+      <details class="practice"><summary>Reto extra</summary><p>Buscá otra ruta en el mapa 2. Empezá con otra flecha.</p></details>
+    </section>
+
+    <section id="scratch" aria-labelledby="scratch-titulo">
+      <div class="block-head"><p class="course">BLOQUE 3 · 45 MIN</p><h2 id="scratch-titulo">Programá la búsqueda en Scratch</h2></div>
+      <p><strong>Meta.</strong> Tocá la bandera. El gato llega a la batería, se detiene y avisa.</p>
+      <figure class="practice" aria-labelledby="demo-titulo">
+        <figcaption id="demo-titulo"><strong>Mirá cómo debe funcionar tu juego</strong></figcaption>
+        <div id="demo-escena" class="demo-stage" data-altura="0" aria-hidden="true">
+          <div class="demo-track high"></div><div class="demo-track low"></div>
+          <span id="demo-gato" class="demo-sprite">🐱</span>
+          <span id="demo-bateria" class="demo-sprite">🔋</span>
+          <span id="demo-dialogo" hidden>¡Encontré la batería!</span>
+        </div>
+        <div class="toolbar" aria-label="Altura de la batería">
+          <button type="button" class="small-action" id="demo-baja" aria-pressed="true">Abajo · y: 0</button>
+          <button type="button" class="small-action" id="demo-alta" aria-pressed="false">Arriba · y: 100</button>
+          <button type="button" class="action" id="demo-bandera">▶ Tocar la bandera</button>
+        </div>
+        <p id="demo-estado" class="hint" role="status"></p>
+      </figure>
+      <ol class="scratch-steps">
+        <li><strong><a href="https://scratch.mit.edu/projects/editor/" target="_blank" rel="noopener">Abrí Scratch</a>.</strong></li>
+        <li>Agregá un objeto. Nombralo <strong>Batería</strong>.</li>
+        <li>Ubicá la batería en <strong>x: 100, y: 0</strong>.</li>
+        <li>Elegí el <strong>gato</strong>. Copiá los bloques de abajo.</li>
+      </ol>
+      <figure>
+        <figcaption>Modelo de bloques del gato</figcaption>
+        <div class="blocks" aria-label="Modelo de programa">
+          <div class="scratch-block event">🟨 al presionar bandera verde</div>
+          <div class="scratch-block motion">🟦 ir a x: −150 y: 0</div>
+          <div class="scratch-block motion">🟦 apuntar en dirección 90</div>
+          <div class="scratch-block control">🟧 repetir hasta que <span class="sensor">¿tocando Batería?</span>
+            <div class="scratch-block motion">🟦 mover 5 pasos</div>
+          </div>
+          <div class="scratch-block looks">🟪 decir «Encontré la batería»</div>
+        </div>
+      </figure>
+      <div class="practice"><strong>Probá el juego.</strong><ol class="quick-steps">
+        <li>1. Tocá la bandera 🟩</li>
+        <li>2. Mirá si el gato llega a la batería</li>
+      </ol></div>
+      <div class="practice" aria-labelledby="reto-scratch">
+        <h3 id="reto-scratch">🔋 Desafío · Batería cambiante</h3>
+        <p>Hacé que el gato encuentre la batería en <strong>dos alturas con el mismo código</strong>.</p>
+        <ol class="quick-steps">
+          <li>1. Creá tu solución</li>
+          <li>2. Probá con la batería en <strong>y: 0</strong> 🟩</li>
+          <li>3. Movela a <strong>y: 100</strong> y probá 🟩</li>
+        </ol>
+        <p class="hint">Mové solo la batería entre las dos pruebas. Si el gato sigue de largo, tocá parar 🛑.</p>
+        <details><summary>Pista</summary><p>El gato necesita saber a qué altura está la batería. Buscá en <strong>Sensores</strong> cómo leer la posición de otro objeto.</p></details>
+      </div>
+      <label class="prompt" for="scratch-pruebas">¿Qué cambiaste? ¿Funcionó en las dos alturas?</label>
+      <textarea id="scratch-pruebas" name="scratch-pruebas" maxlength="900" placeholder="Cambié… y el gato…"></textarea>
+      <label class="prompt" for="scratch-explicacion">¿Cuándo se detiene el gato?</label>
+      <textarea id="scratch-explicacion" name="scratch-explicacion" maxlength="900" placeholder="El gato para cuando…"></textarea>
+      <p class="hint">💾 <strong>Archivo → Guardar en tu computadora</strong> (.sb3).</p>
+    </section>
+
+    <section id="entrega" class="delivery" aria-labelledby="entrega-titulo">
+      <h2 id="entrega-titulo">Entregá dos archivos en CREA</h2>
+      <ol><li>Este HTML con respuestas.</li><li>El proyecto de Scratch (.sb3).</li></ol>
+      <button class="action" type="button" id="descargar">Descargar mi HTML con respuestas</button>
+      <p class="status" id="estado" role="status" aria-live="polite"></p>
+    </section>
+  </form>
+  <noscript>Para descargar las respuestas, abrí el archivo en un navegador con JavaScript activado.</noscript>
+</main>
+<script type="application/json" id="respuestas-embebidas">null</script>
+<script>
+  const form = document.getElementById('actividad');
+  const status = document.getElementById('estado');
+  const fields = Array.from(form.querySelectorAll('[name]'));
+  const draftKey = 'ape-7-isla-pixel-tres-bloques-v1';
+
+  function getAnswers() {
+    return fields.map(field => field.type === 'checkbox' || field.type === 'radio'
+      ? field.checked : field.value);
+  }
+
+  function restoreAnswers(answers) {
+    if (!Array.isArray(answers) || answers.length !== fields.length) return;
+    fields.forEach((field, index) => {
+      if (field.type === 'checkbox' || field.type === 'radio') {
+        field.checked = answers[index] === true;
+      } else if (typeof answers[index] === 'string') {
+        field.value = answers[index].slice(0, field.maxLength);
+      }
+    });
+  }
+
+  const embedded = JSON.parse(document.getElementById('respuestas-embebidas').textContent);
+  if (Array.isArray(embedded)) {
+    restoreAnswers(embedded);
+    status.textContent = 'Abriste una copia que incluye sus respuestas.';
+  } else {
+    try {
+      restoreAnswers(JSON.parse(localStorage.getItem(draftKey)));
+    } catch {
+      // La copia descargable también funciona si el navegador bloquea el guardado local.
+    }
+    form.addEventListener('input', () => {
+      try {
+        localStorage.setItem(draftKey, JSON.stringify(getAnswers()));
+      } catch {
+        // El estudiante puede conservar su trabajo con el botón de descarga.
+      }
+    });
+  }
+
+
+  const byId = id => document.getElementById(id);
+  const demoScene = byId('demo-escena');
+  const demoCat = byId('demo-gato');
+  const demoBubble = byId('demo-dialogo');
+  const demoStatus = byId('demo-estado');
+  let demoMotion;
+
+  function setDemoHeight(height) {
+    demoMotion?.cancel();
+    demoScene.dataset.altura = height;
+    demoCat.style.left = '12%';
+    demoCat.style.top = '75%';
+    demoBubble.hidden = true;
+    byId('demo-baja').setAttribute('aria-pressed', String(height === '0'));
+    byId('demo-alta').setAttribute('aria-pressed', String(height === '100'));
+    demoStatus.textContent = height === '0' ? 'Batería abajo.' : 'Batería arriba. Probá la misma bandera.';
+  }
+
+  byId('demo-baja').addEventListener('click', () => setDemoHeight('0'));
+  byId('demo-alta').addEventListener('click', () => setDemoHeight('100'));
+  byId('demo-bandera').addEventListener('click', () => {
+    const height = demoScene.dataset.altura;
+    const top = height === '0' ? '75%' : '42%';
+    setDemoHeight(height);
+    const arrive = () => {
+      demoCat.style.left = '71%';
+      demoCat.style.top = top;
+      demoBubble.hidden = false;
+      demoStatus.textContent = 'El gato se detuvo. ¡Encontré la batería!';
+    };
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !demoCat.animate) {
+      arrive();
+      return;
+    }
+    demoStatus.textContent = 'El gato va hacia la batería…';
+    demoMotion = demoCat.animate([
+      {left: '12%', top: '75%'},
+      {left: '12%', top, offset: 0.2},
+      {left: '71%', top}
+    ], {duration: 1500, easing: 'linear'});
+    demoMotion.onfinish = arrive;
+  });
+  setDemoHeight(demoScene.dataset.altura);
+  const selected = name => form.querySelector('input[name="' + name + '"]:checked')?.value;
+  const marked = name => form.querySelector('input[name="' + name + '"]').checked;
+
+  byId('probar-premio').addEventListener('click', () => {
+    const decision = selected('premio-decision');
+    const responses = {
+      inventario: 'Mirá lo que dice el juego.',
+      chat: 'El mismo remitente dice que sí. Probá otra opción.',
+      logo: 'Los logos son iguales. El logo se puede copiar.'
+    };
+    byId('fuente-premio').hidden = decision !== 'inventario';
+    byId('resultado-premio').textContent = responses[decision] ?? 'Elegí primero cómo comprobarías el aviso.';
+  });
+
+
+  const grids = [
+    ['A#...', '..#..', '#.B#.', '...F.', '.....'],
+    ['A....', '.#.#.', '..B..', '..#F.', '.....']
+  ];
+  const dirs = {U:[-1,0,'↑','arriba'],D:[1,0,'↓','abajo'],L:[0,-1,'←','izquierda'],R:[0,1,'→','derecha']};
+  const symbols = {'A':['🚀','salida'],'#':['🧱','obstáculo'],'B':['🔋','batería'],'F':['🏁','faro'],'.':['·','libre']};
+  const queues = [byId('ruta-uno'), byId('ruta-dos')];
+  const tested = [byId('prueba-ruta-uno'), byId('prueba-ruta-dos')];
+  let mapIndex = 0;
+
+  function simulate(grid, orders) {
+    let row = 0, col = 0, battery = false;
+    const path = new Set(['0,0']);
+    for (const [step, order] of [...orders].entries()) {
+      if (!dirs[order]) return {row,col,path,message:'Usá las flechas para construir la ruta.',success:false};
+      const [dy, dx] = dirs[order];
+      const next = grid[row + dy]?.[col + dx];
+      if (!next || next === '#') return {row,col,path,message:'La nave se detuvo en el paso ' + (step+1) + '. Revisá la orden ' + dirs[order][3] + '.',success:false};
+      row += dy; col += dx; path.add(row+','+col);
+      if (next === 'B') battery = true;
+    }
+    const success = battery && grid[row][col] === 'F';
+    return {row,col,path,success,message:success?'Llegaste al faro con la batería.':battery?'Recogiste la batería. Todavía falta llegar al faro.':'Todavía falta pasar por la batería y llegar al faro.'};
+  }
+
+  function showMap() {
+    const grid = grids[mapIndex], current = queues[mapIndex].value;
+    const attempt = current && tested[mapIndex].value === current ? simulate(grid,current) : null;
+    const board = byId('mapa');
+    board.replaceChildren();
+    const lines = [];
+    grid.forEach((line,y)=>{
+      const labels = [];
+      [...line].forEach((tile,x)=>{
+        const [icon,name] = symbols[tile];
+        const ship = attempt && attempt.row === y && attempt.col === x;
+        const square = document.createElement('span');
+        square.className = 'tile tile-'+tile.charCodeAt(0);
+        square.classList.toggle('passed', Boolean(attempt?.path.has(y+','+x)));
+        square.setAttribute('aria-hidden','true');
+        square.textContent = ship?'🚀':icon;
+        board.append(square); labels.push(ship?'nave en '+name:name);
+      });
+      lines.push('Fila '+(y+1)+': '+labels.join(', '));
+    });
+    board.setAttribute('aria-label',lines.join('. '));
+    byId('ordenes').textContent = [...current].map(d=>dirs[d]?.[2]).join(' ') || 'Sin cargar';
+    byId('resultado-ruta').textContent = attempt?.message ?? '';
+    byId('resumen-rutas').textContent = grids.map((g,i)=>{
+      const route = tested[i].value;
+      if (!route) return 'Mapa '+(i+1)+' · pendiente de probar.';
+      const result = simulate(g,route);
+      return 'Mapa '+(i+1)+' · '+[...route].map(d=>dirs[d]?.[2]).join(' ')+' · '+result.message;
+    }).join(' ');
+  }
+
+  function updateRoute(value) {
+    queues[mapIndex].value = value;
+    queues[mapIndex].dispatchEvent(new Event('input',{bubbles:true}));
+    showMap();
+  }
+
+  const mapButtons = [...form.querySelectorAll('[data-map]')];
+  mapButtons.forEach((button,i)=>button.addEventListener('click',()=>{
+    mapIndex = i;
+    mapButtons.forEach((item,j)=>item.setAttribute('aria-pressed',String(j===i)));
+    showMap();
+  }));
+  form.querySelectorAll('[data-dir]').forEach(button=>button.addEventListener('click',()=>{
+    const route = queues[mapIndex].value;
+    if (route.length >= 6) {
+      byId('resultado-ruta').textContent='Ya cargaste seis órdenes. Quitá una antes de agregar otra.';
+      return;
+    }
+    updateRoute(route+button.dataset.dir);
+  }));
+  byId('borrar-orden').addEventListener('click',()=>updateRoute(queues[mapIndex].value.slice(0,-1)));
+  byId('vaciar-ruta').addEventListener('click',()=>updateRoute(''));
+  byId('probar-ruta').addEventListener('click',()=>{
+    const route = queues[mapIndex].value;
+    if (!route) {
+      byId('resultado-ruta').textContent='Cargá al menos una orden para mover la nave.';
+      return;
+    }
+    tested[mapIndex].value = route;
+    tested[mapIndex].dispatchEvent(new Event('input',{bubbles:true}));
+    showMap();
+  });
+  showMap();
+
+
+  form.addEventListener('submit', event => event.preventDefault());
+
+  document.getElementById('descargar').addEventListener('click', () => {
+    const root = document.documentElement.cloneNode(true);
+    root.querySelector('#respuestas-embebidas').textContent =
+      JSON.stringify(getAnswers()).replace(/</g, '\\u003c');
+    root.querySelector('#estado').textContent = '';
+    root.querySelectorAll('.print-value').forEach(item => item.remove());
+    const copies = root.querySelectorAll('#actividad [name]');
+    fields.forEach((field, index) => {
+      const clone = copies[index];
+      if (field.type === 'checkbox' || field.type === 'radio') {
+        clone.toggleAttribute('checked', field.checked);
+      } else if (field.tagName === 'TEXTAREA') {
+        clone.textContent = field.value;
+      } else {
+        clone.setAttribute('value', field.value);
+      }
+    });
+    const file = new Blob(['<!doctype html>\n', root.outerHTML], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(file);
+    const name = document.getElementById('nombre').value.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 60);
+    const link = document.createElement('a');
+    link.download = 'APE_Isla_Pixel_' + (name || 'Respuestas') + '.html';
+    link.href = url;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+    status.textContent = 'Archivo generado. Abrí la copia descargada y adjuntala en CREA.';
+  });
+
+  window.addEventListener('beforeprint', () => {
+    document.querySelectorAll('.print-value').forEach(item => item.remove());
+    for (const field of fields.filter(field => field.type !== 'checkbox' && field.type !== 'radio' && field.type !== 'hidden')) {
+      const copy = document.createElement('p');
+      copy.className = 'print-value';
+      copy.textContent = field.value;
+      field.after(copy);
+    }
+  });
+</script>
+</body>
+</html>

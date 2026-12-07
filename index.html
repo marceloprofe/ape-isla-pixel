@@ -152,14 +152,20 @@
 
     <section id="premio" aria-labelledby="premio-titulo">
       <div class="block-head"><p class="course">BLOQUE 1 · 45 MIN</p><h2 id="premio-titulo">Investigá el premio</h2></div>
+      <div class="card">
+        <h3>🎮 Estás jugando a Isla Pixel</h3>
+        <p>🪙 Terminás una misión. Ganaste <strong>10 monedas</strong>. Abrís la mochila del juego y ahí están. Esa mochila se llama <strong>inventario</strong>.</p>
+        <p>💬 Más tarde, alguien te escribe por privado. Dice que trabaja para el juego y que ganaste <strong>otras 500 monedas</strong>. Te pide la contraseña para dártelas.</p>
+        <p>🔑 Con tu contraseña, otra persona podría entrar a tu cuenta. <strong>Tu misión es averiguar si el premio existe sin poner en riesgo tu cuenta.</strong></p>
+      </div>
       <figure>
-        <figcaption>💬 Mensaje de práctica</figcaption>
+        <figcaption>💬 Este es el mensaje que recibiste</figcaption>
         <div class="compare">
           <div class="card">
             <h3><span class="tag">A</span>Mensaje privado</h3>
             <p>De @Soporte_Premios</p>
             <fieldset class="bubble">
-              <legend class="hint">1. Marcá lo sospechoso.</legend>
+              <legend class="hint">1. ¿Qué partes del mensaje te harían desconfiar? Tocá las que elijas.</legend>
               <label class="choice"><input type="checkbox" name="premio-monedas">¡Te ganaste 500 monedas!</label>
               <label class="choice"><input type="checkbox" name="premio-clave">Mandame tu clave en este chat.</label>
               <label class="choice"><input type="checkbox" name="premio-prisa">Tenés 5 minutos.</label>
@@ -171,12 +177,12 @@
             <div class="bubble official">
               <p>Los premios aparecen en el inventario. El equipo nunca te pide tu clave.</p>
             </div>
-            <p>🎒 Inventario: no hay 500 monedas.</p>
+            <p>🎒 Saldo: 10 monedas. Último premio: misión completada (+10).</p>
           </div>
         </div>
       </figure>
       <fieldset>
-        <legend>2. Elegí. Después probá otra opción.</legend>
+        <legend>2. ¿Cómo comprobarías si ganaste las 500 monedas? Elegí y tocá «Probar mi decisión».</legend>
         <label class="choice"><input type="radio" name="premio-decision" value="inventario">🎒 Miro el inventario del juego.</label>
         <label class="choice"><input type="radio" name="premio-decision" value="chat">💬 Pregunto en el mismo chat.</label>
         <label class="choice"><input type="radio" name="premio-decision" value="logo">🔍 Comparo los logos.</label>
@@ -185,11 +191,12 @@
       <label class="prompt" for="premio-texto">3. El chat promete 500 monedas. ¿Qué encontraste al mirar el inventario?</label>
       <textarea name="premio-texto" id="premio-texto" maxlength="2000" placeholder="En el inventario vi…"></textarea>
       <div class="practice">
-        <strong>💬 Otro caso.</strong> Un amigo te reenvía un mensaje con el logo del juego.
+        <strong>📱 Al día siguiente</strong>
+        <p>Tu amigo Nico recibe un aviso con el logo de Isla Pixel. Te lo reenvía y te pregunta: «¿Lo abro?».</p>
         <p class="bubble">«Ganaste 500 monedas. Tocá el enlace para cobrarlas».</p>
       </div>
-      <label class="prompt" for="premio-transferencia">4. ¿Tocarías el enlace o abrirías el juego por tu cuenta? ¿Qué mirarías para comprobarlo?</label>
-      <textarea name="premio-transferencia" id="premio-transferencia" maxlength="900" placeholder="Yo… y miraría…"></textarea>
+      <label class="prompt" for="premio-transferencia">4. ¿Qué le dirías a Nico para que pueda comprobar el premio sin arriesgar su cuenta?</label>
+      <textarea name="premio-transferencia" id="premio-transferencia" maxlength="900" placeholder="Nico, primero… porque…"></textarea>
     </section>
 
 
@@ -383,11 +390,11 @@
   byId('probar-premio').addEventListener('click', () => {
     const decision = selected('premio-decision');
     const responses = {
-      inventario: 'Mirá lo que dice el juego.',
+      inventario: '🎒 Abriste la mochila. Tenés las 10 monedas de la misión. No aparece otro premio.',
       chat: 'El mismo remitente dice que sí. Probá otra opción.',
       logo: 'Los logos son iguales. El logo se puede copiar.'
     };
-    byId('fuente-premio').hidden = decision !== 'inventario';
+    if (decision === 'inventario') byId('fuente-premio').hidden = false;
     byId('resultado-premio').textContent = responses[decision] ?? 'Elegí primero cómo comprobarías el aviso.';
   });
 
